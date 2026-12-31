@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.2.0 - 2027-01-01
+## 2.2.0 - 2026-12-31
 
 - New: up to 4 volumes and 8 drives instead of one volume and two drives. / Neu: Bis zu 4 Volumes und 8 Laufwerke statt einem Volume und zwei Laufwerken.
 - New: "Reboot" and "Shut down" can each be hidden. / Neu: „Neustart“ und „Herunterfahren“ lassen sich einzeln ausblenden.
