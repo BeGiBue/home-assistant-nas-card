@@ -9,6 +9,7 @@
 - Fixed: a security problem, high CPU or memory usage and an available update now also color the icon, and the first three the value. / Behoben: Ein Sicherheitsproblem, hohe CPU- oder Speicherauslastung und ein verfügbares Update färben jetzt auch das Symbol, die ersten drei auch den Wert.
 - Fixed: an unreachable NAS no longer shows a green update status, and states such as "unhealthy" or "degrade" count as errors. / Behoben: Bei einem nicht erreichbaren NAS bleibt der Update-Status nicht mehr grün. Zustände wie „unhealthy“ oder „degrade“ gelten als Fehler.
 - Fixed: a quick double tap no longer confirms a reboot or shutdown. / Behoben: Ein schneller Doppeltipp bestätigt Neustart oder Herunterfahren nicht mehr.
+- Fixed: with a DSM update pending, the content no longer sticks out of the card on phones. / Behoben: Steht ein DSM-Update an, ragt der Inhalt auf dem Handy nicht mehr aus der Karte.
 - Fixed: a long drive status no longer sticks out of its box. / Behoben: Ein langer Laufwerkszustand ragt nicht mehr aus seiner Box.
 
 Existing cards keep working without changes. / Bestehende Karten laufen ohne Änderung weiter.

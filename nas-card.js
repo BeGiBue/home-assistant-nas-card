@@ -677,7 +677,8 @@ class NasCard extends HTMLElement{
     // Ein eigenes Bild, das sich nicht laden ließ, steht nicht wieder im Markup (sonst würde es beim Angleichen erneut angefordert)
     const own=String(c.image_url||"").trim();
     const img=(own&&!this._badImg.has(own)&&own)||EMBEDDED_IMAGE_URL;
-    const{installed_version:iv,latest_version:lv}=this._s(v.update_entity)?.attributes||{};
+    // "DSM 7.3.2" -> "7.3.2": DSM steht schon im Titel der Zeile
+    const[iv,lv]=["installed_version","latest_version"].map(k=>String(this._s(v.update_entity)?.attributes?.[k]||"").replace(/^DSM\s+/,""));
     const ver=iv?(lv&&lv!==iv?`${iv} → ${lv}`:`${T.version} ${iv}`):"";
     const tiles=[
       this._tile("mdi:thermometer",v.temperature_entity,T.temperature,"primary"),
@@ -733,7 +734,7 @@ class NasCard extends HTMLElement{
     button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;text-align:left;border:0;background:none;padding:0}
     /* Hintergrund, Rand, Radius und Blur kommen vom Theme (z. B. Frosted Glass) */
     ha-card{--s:1;position:relative;font-size:calc(var(--fs,14px)*var(--s));height:100%;overflow:hidden;color:var(--txt);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-    main{padding:calc(16px*var(--s));display:grid;gap:.6em}
+    main{padding:calc(16px*var(--s));display:grid;grid-template-columns:minmax(0,1fr);gap:.6em}
     .tone-primary{--t:var(--pri)}.tone-success{--t:var(--ok)}.tone-warning{--t:var(--warn)}.tone-error{--t:var(--err)}.tone-neutral{--t:var(--mut)}
     .panel{background:var(--fill);border:1px solid var(--line);border-radius:1.1em}
     .chip{--t:var(--pri);flex:none;display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:.65em;background:color-mix(in srgb,var(--t) 18%,transparent);color:var(--t)}
@@ -805,7 +806,7 @@ class NasCard extends HTMLElement{
     .drow b em{font-style:normal;font-weight:400;color:var(--mut)}
 
     .update{width:100%;min-height:3.8em;padding:.6em .9em;display:flex;align-items:center;gap:.8em}
-    .ut{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15em}.ut b{font-size:1.05em}.ut small{color:var(--mut);font-size:.85em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .ut{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15em}.ut b{font-size:1.05em}.ut small{color:var(--mut);font-size:.85em;overflow-wrap:anywhere}
 
     .foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em}
     .info,.act{min-width:0;min-height:3.6em;display:flex;align-items:center;gap:.7em;padding:.55em .8em;background:var(--fill);border:1px solid var(--line);border-radius:1em}

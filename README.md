@@ -31,7 +31,7 @@ The card follows the language of Home Assistant: English, French, German, Italia
 
 ### Settings
 
-- **Volumes and drives:** Each has its own section with title and entities. Whatever has no entity does not appear in the card.
+- **Volumes and drives:** Each has its own section with title and entities. Whatever has no entity does not appear in the card. Exception: if the default entity (`sensor.diskstation_…`) exists, the card still uses it.
 - **Reboot and shut down:** You can hide each button. This only affects the card: anyone who may use the entities can still reach them elsewhere in Home Assistant.
 - **Last boot:** The Synology DSM integration creates this sensor disabled. Enable it before you select it in the card.
 
@@ -64,7 +64,7 @@ Die Karte folgt der Sprache von Home Assistant: Deutsch, Englisch, Französisch,
 
 ### Einstellungen
 
-- **Volumes und Laufwerke:** Jedes hat einen eigenen Abschnitt mit Titel und Entitäten. Was keine Entität hat, erscheint nicht in der Karte.
+- **Volumes und Laufwerke:** Jedes hat einen eigenen Abschnitt mit Titel und Entitäten. Was keine Entität hat, erscheint nicht in der Karte. Ausnahme: Gibt es die voreingestellte Entität (`sensor.diskstation_…`), nutzt die Karte sie weiterhin.
 - **Neustart und Herunterfahren:** Beide Schaltflächen lassen sich einzeln ausblenden. Das wirkt nur in der Karte: Wer die Entitäten bedienen darf, erreicht sie in Home Assistant weiterhin an anderer Stelle.
 - **Letzter Start:** Die Integration Synology DSM legt diesen Sensor deaktiviert an. Aktiviere ihn, bevor du ihn in der Karte auswählst.
 
