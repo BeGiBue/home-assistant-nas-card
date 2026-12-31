@@ -30,7 +30,7 @@ customElements.define('ha-icon',class extends HTMLElement{connectedCallback(){(t
 window.st = (state, unit, extra) => ({state: String(state), attributes: {...(unit ? {unit_of_measurement: unit} : {}), ...(extra || {})}});
 // Zustände passend zu den Standard-Entitäten der Card (aus ihrer eigenen Standard-Konfiguration abgeleitet)
 window.baseStates = () => {
-  const cfg = customElements.get('nas-card').getStubConfig(), s = {};
+  const cfg = document.createElement('nas-card')._config, s = {};
   for (const [k, id] of Object.entries(cfg)) {
     if (!k.endsWith('_entity') || !id) continue;
     const d = id.split('.')[0];
@@ -46,15 +46,57 @@ window.baseStates = () => {
     else if (/last_start/.test(k)) s[id] = st('12. Oktober 2026 um 08:15');
     else s[id] = st('normal');
   }
+  for (const id in s) s[id].entity_id = id;
   return s;
 };
-window.fixture = ({width = 350, config = {}, language = 'de', states = window.baseStates(), fail = false} = {}) => {
+// Nachbildung der Integration "Synology DSM": ein NAS mit Volumes und Laufwerken als Untergeräten, Namen wie in Home Assistant
+window.synology = ({volumes = 2, drives = 4} = {}) => {
+  const states = {}, entities = {}, devices = {nas: {id: 'nas', name: 'keller', name_by_user: null, model: 'DS918+', via_device_id: null}};
+  const add = (device_id, entity_id, translation_key, state, unit, extra) => {
+    entities[entity_id] = {entity_id, device_id, platform: 'synology_dsm', ...(translation_key ? {translation_key} : {})};
+    states[entity_id] = {...st(state, unit, extra), entity_id};
+  };
+  add('nas', 'sensor.keller_temperature', '', 41, '°C', {device_class: 'temperature'});
+  add('nas', 'sensor.keller_cpu', 'cpu_total_load', 12, '%');
+  add('nas', 'sensor.keller_cpu_user', 'cpu_user_load', 7, '%');
+  add('nas', 'sensor.keller_mem', 'memory_real_usage', 41, '%');
+  add('nas', 'binary_sensor.keller_security', 'status', 'off');
+  add('nas', 'sensor.keller_down', 'network_down', 12.4, 'kB/s');
+  add('nas', 'sensor.keller_up', 'network_up', 3.1, 'kB/s');
+  add('nas', 'update.keller_dsm', 'update', 'off', '', {installed_version: '7.3.1', latest_version: '7.3.1'});
+  add('nas', 'update.keller_package', 'package_update', 'on');
+  add('nas', 'button.keller_reboot', '', 'unknown', '', {device_class: 'restart'});
+  add('nas', 'button.keller_shutdown', 'shutdown', 'unknown');
+  for (let i = drives; i >= 1; i--) {
+    const d = 'd' + i, n = 'keller_drive_' + i;
+    devices[d] = {id: d, name: `keller (Drive ${i})`, name_by_user: null, via_device_id: 'nas'};
+    add(d, `sensor.${n}_status`, 'disk_status', 'normal');
+    add(d, `sensor.${n}_temperature`, '', 30 + i, '°C', {device_class: 'temperature'});
+    add(d, `binary_sensor.${n}_life`, 'disk_below_remain_life_thr', 'off');
+    add(d, `binary_sensor.${n}_sectors`, 'disk_exceed_bad_sector_thr', 'off');
+  }
+  for (let i = volumes; i >= 1; i--) {
+    const d = 'v' + i, n = 'keller_volume_' + i;
+    devices[d] = {id: d, name: `keller (Volume ${i})`, name_by_user: null, via_device_id: 'nas'};
+    add(d, `sensor.${n}_status`, 'volume_status', 'normal');
+    add(d, `sensor.${n}_percent`, 'volume_percentage_used', 20 * i, '%');
+    add(d, `sensor.${n}_used`, 'volume_size_used', i, 'TB');
+    add(d, `sensor.${n}_temp`, 'volume_disk_temp_avg', 33, '°C', {device_class: 'temperature'});
+  }
+  devices.usb = {id: 'usb', name: 'keller (USB Disk 1)', via_device_id: 'nas'};
+  add('usb', 'sensor.keller_usb_status', 'device_status', 'normal');
+  devices.other = {id: 'other', name: 'Fremd', via_device_id: 'nas'};
+  entities['sensor.fremd'] = {entity_id: 'sensor.fremd', device_id: 'other', platform: 'mqtt', translation_key: 'disk_status'};
+  states['sensor.fremd'] = {...st('normal'), entity_id: 'sensor.fremd'};
+  return {states, entities, devices};
+};
+window.fixture = ({width = 350, config = {}, language = 'de', states = window.baseStates(), fail = false, registry = {}} = {}) => {
   const w = document.getElementById('w');
   w.replaceChildren();
   w.style.width = width + 'px';
   const card = document.createElement('nas-card'), events = [], calls = [];
   card.addEventListener('hass-more-info', (e) => events.push(e.detail.entityId));
-  const mk = (s) => ({states: s, language, locale: {language}, callService: (...a) => { calls.push(a); return fail ? Promise.reject(new Error('x')) : Promise.resolve(); }});
+  const mk = (s) => ({...registry, states: s, language, locale: {language}, callService: (...a) => { calls.push(a); return fail ? Promise.reject(new Error('x')) : Promise.resolve(); }});
   card.setConfig(config);
   w.appendChild(card);
   card.hass = mk(states);
@@ -128,6 +170,10 @@ async () => {
     s[cfg.cpu_entity] = st('55', '%');
     set(s);
     check('Bestätigung bleibt bei eintreffenden Werten stehen (dieselbe Schaltfläche)', act(card, id) === btn && btn.classList.contains('arm') && text(btn.querySelector('b')) === 'Nochmal tippen');
+    btn.click();
+    await turn(20);
+    check('Schneller Doppeltipp zählt nicht als Bestätigung', calls.length === 0 && btn.classList.contains('arm'));
+    await turn(650);
     btn.click();
     await turn(20);
     check('Zweites Tippen sendet genau einen Aufruf an die richtige Entität', calls.length === 1 && calls[0][0] === 'button' && calls[0][1] === 'press' && calls[0][2].entity_id === id && btn.classList.contains('sent'));
@@ -224,6 +270,96 @@ async () => {
     check('Bild neben dem Titel', !!q(b, '.art img') && !q(b, '.bgimg'));
   }
 
+  // ---- NAS auswählen: Volumes und Laufwerke werden gefunden ----
+  {
+    const {synology} = window, nas = synology(), {states, ...registry} = nas;
+    const make = (config, extra = {}) => fixture({config: {device_id: 'nas', ...config}, states, registry, ...extra});
+    const titles = (c, sel) => qa(c, sel).map(text).join();
+    const {card, calls} = make({});
+    check('Alle Volumes und Laufwerke in Reihenfolge, ohne USB und fremde Geräte', titles(card, '.volume h2') === 'Volume 1,Volume 2' && titles(card, '.drive h3') === 'Drive 1,Drive 2,Drive 3,Drive 4');
+    check('Modell als Titel, richtige Werte je Volume und Laufwerk', text(q(card, 'h1')) === 'DS918+' && qa(card, '.donut b').map(text).join() === '20%,40%' && qa(card, '.drive .drow:first-child b').map(text).join() === '31 °C,32 °C,33 °C,34 °C');
+    check('Systemwerte zugeordnet', ['sensor.keller_temperature', 'sensor.keller_cpu', 'sensor.keller_mem', 'binary_sensor.keller_security', 'sensor.keller_down', 'sensor.keller_up', 'update.keller_dsm'].every((id) => more(card, id)));
+    check('Ohne Entität „Letzter Start" kein leeres Feld', !q(card, '.info') && qa(card, '.act').length === 2);
+    act(card, 'button.keller_reboot').click();
+    await turn(650);
+    act(card, 'button.keller_reboot').click();
+    check('Neustart trifft das ausgewählte NAS', calls.length === 1 && calls[0][2].entity_id === 'button.keller_reboot');
+    const h = make({hidden_devices: ['v2', 'd3', 'd4']}).card;
+    check('Volumes und Laufwerke lassen sich ausblenden', titles(h, '.volume h2') === 'Volume 1' && titles(h, '.drive h3') === 'Drive 1,Drive 2');
+    check('Ausgewähltes Laufwerk führt zum NAS', titles(make({device_id: 'd2'}).card, '.drive h3') === 'Drive 1,Drive 2,Drive 3,Drive 4');
+    const old = make({...document.createElement('nas-card')._config, device_id: 'nas', title: 'Mein NAS', cpu_entity: 'sensor.keller_cpu_user'}).card;
+    check('Alte Karte mit gespeicherten Vorgaben: NAS wird genutzt, eigene Angaben bleiben', titles(old, '.drive h3').startsWith('Drive 1,Drive 2,Drive 3') && text(q(old, 'h1')) === 'Mein NAS' && more(old, 'sensor.keller_cpu_user') && more(old, 'sensor.keller_mem'));
+    const renamed = synology();
+    renamed.devices.d1.name_by_user = 'SSD (oben)';
+    const {states: rs, ...rr} = renamed;
+    check('Eigener Gerätename gilt', titles(fixture({config: {device_id: 'nas'}, states: rs, registry: rr}).card, '.drive h3').includes('SSD (oben)'));
+    check('Gelöschtes NAS: Hinweis statt Fehler', !!q(make({device_id: 'weg'}).card, '.hint'));
+    const stub = customElements.get('nas-card').getStubConfig;
+    check('Neue Karte wählt das NAS vor, sonst nichts', JSON.stringify(stub(nas)) === '{"device_id":"nas"}' && JSON.stringify(stub({entities: {}})) === '{}' && JSON.stringify(stub()) === '{}');
+    states['sensor.keller_drive_3_status'].state = 'sys_partition_failed';
+    states['binary_sensor.keller_drive_3_sectors'].state = 'unavailable_because';
+    for (const width of [300, 330, 350, 375, 420, 460, 500, 580, 640, 800, 1100]) {
+      const c = make({}, {width}).card;
+      await frames();
+      const r = q(c, 'ha-card').getBoundingClientRect(), box = (el) => el.getBoundingClientRect();
+      check(`${width} px: auch ein langer Zustand bleibt in der Laufwerksbox`, qa(c, '.drive').every((d) => [...d.querySelectorAll('.pill, .drow')].every((el) => box(el).right <= box(d).right + .5)));
+      check(`${width} px, vier Laufwerke, zwei Volumes: nichts ragt aus der Card`, qa(c, '.tile, .panel, .act, .pill, h3, dd').every((el) => { const b = el.getBoundingClientRect(); return b.left >= r.left - .5 && b.right <= r.right + .5; }));
+    }
+  }
+
+  // ---- Von Hand zuordnen und ausblenden ----
+  {
+    const s = {...baseStates(), 'sensor.d3': st('normal'), 'sensor.d8': st('35', '°C'), 'sensor.v2': st('50', '%')};
+    const {card} = fixture({states: s, config: {drive3_status_entity: 'sensor.d3', drive8_title: 'Reserve', drive8_temperature_entity: 'sensor.d8', volume2_percent_entity: 'sensor.v2'}});
+    check('Weitere Laufwerke und Volumes von Hand', qa(card, '.drive h3').map(text).join() === 'Drive 1,Drive 2,Drive 3,Reserve' && qa(card, '.volume h2').map(text).join() === 'Volume 1,Volume 2');
+    check('Nicht zugeordnete Werte fehlen, statt leer zu stehen', qa(card, '.drive')[3].querySelectorAll('.drow').length === 1 && !qa(card, '.drive')[3].querySelector('.pill'));
+    const other = {'sensor.qnap_cpu': {...st('5', '%'), entity_id: 'sensor.qnap_cpu'}};
+    const only = fixture({states: other, config: {cpu_entity: 'sensor.qnap_cpu'}}).card;
+    check('Geleerte Felder erscheinen nicht', qa(only, '.tile').length === 1 && qa(only, '.panel:not(.hero), .act, .info').length === 0);
+    const missing = fixture({states: other, config: {cpu_entity: 'sensor.qnap_cpu', memory_entity: 'sensor.weg'}}).card;
+    check('Zugeordnete, aber fehlende Entität bleibt als „—" sichtbar', text(more(missing, 'sensor.weg')).includes('—'));
+    const no = fixture({config: {show_reboot: false, show_shutdown: false}});
+    check('Neustart und Herunterfahren ausblendbar', qa(no.card, '.act').length === 0 && !!q(no.card, '.info'));
+    const one = fixture({config: {show_shutdown: false}});
+    check('Nur Herunterfahren ausgeblendet', qa(one.card, '.act').length === 1 && !!act(one.card, one.cfg.reboot_entity));
+  }
+
+  // ---- Warnungen ----
+  {
+    const s = baseStates(), f = fixture({states: s}), c = f.cfg, tone = (el) => [...el.classList].find((k) => k.startsWith('tone-')).slice(5);
+    const pill = (v) => { s[c.volume_status_entity] = {...st(v), entity_id: c.volume_status_entity}; f.set({...s}); return tone(q(f.card, `.volume .pill`)); };
+    const want = {normal: 'success', Healthy: 'success', sys_partition_normal: 'success', degrade: 'error', degraded: 'error', crashed: 'error', sys_partition_failed: 'error', unhealthy: 'error', broken: 'error', disconnected: 'error', 'not ok': 'error', attention: 'warning', Warning: 'warning', not_use: 'neutral', unavailable: 'neutral'};
+    const wrong = Object.keys(want).filter((v) => pill(v) !== want[v]);
+    check('Zustände richtig bewertet' + (wrong.length ? ': ' + wrong : ''), wrong.length === 0);
+    const color = (el) => getComputedStyle(el).color, sec = () => more(f.card, c.security_entity);
+    const calm = color(q({shadowRoot: sec()}, '.chip'));
+    s[c.security_entity] = {...st('on'), entity_id: c.security_entity};
+    f.set({...s});
+    check('Sicherheitsproblem färbt Symbol und Wert', color(sec().querySelector('.chip')) !== calm && color(sec().querySelector('.val b')) === color(sec().querySelector('.chip')));
+    for (const id in s) s[id] = {...st('unavailable'), entity_id: id};
+    f.set({...s});
+    check('NAS nicht erreichbar: nirgends Grün', qa(f.card, '.tone-success').length === 0);
+  }
+
+  // ---- Sprachen und Editor ----
+  {
+    const I = NAS_I18N, keys = Object.keys(I.en).join();
+    check('Alle Sprachen haben dieselben Texte, keiner ist leer', Object.keys(I).sort().join() === 'de,en,es,fr,it,pt,uk' && Object.values(I).every((t) => Object.keys(t).join() === keys && Object.values(t).every((v) => v.trim())));
+    const sub = (language) => text(q(fixture({language}).card, '.act.danger b'));
+    check('Regionale Varianten nutzen die Grundsprache, andere Englisch', sub('pt-BR') === I.pt.shutdown && sub('es-419') === I.es.shutdown && sub('fr') === I.fr.shutdown && sub('nl') === I.en.shutdown);
+    const form = customElements.get('nas-card').getConfigForm(), fields = [];
+    const walk = (list) => list.forEach((f) => { if (f.schema) { if (!f.title) fields.push('Titel ' + f.name); walk(f.schema); } else fields.push(f.name); if (!f.schema && !form.computeLabel(f)) fields.push('ohne Beschriftung ' + f.name); });
+    walk(form.schema);
+    const defaults = Object.keys(document.createElement('nas-card')._config);
+    check('Editor: jedes Feld beschriftet, keins doppelt, alle Vorgaben enthalten', !fields.some((n) => /^(ohne|Titel)/.test(n)) && new Set(fields).size === fields.length && defaults.every((k) => fields.includes(k)));
+    for (const language of Object.keys(I)) for (const width of [300, 350, 600]) {
+      const c = fixture({language, width}).card;
+      await frames();
+      const bad = qa(c, '.at b, .tile, .drow, .vd header, dl').filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => text(e));
+      check(`${language}, ${width} px: Texte passen` + (bad.length ? ': ' + bad.join(' | ') : ''), bad.length === 0);
+    }
+  }
+
   // ---- Layout ----
   for (const mode of ['background', 'inline']) for (const [width, fs, cls] of [[300, '14px', 'slim'], [350, '14px', ''], [460, '15px', ''], [500, '15px', 'wide'], [580, '15px', 'wide w560'], [640, '17px', 'wide w560 w620'], [800, '19px', 'wide w560 w620'], [1100, '22px', 'wide w560 w620']]) {
     const {card} = fixture({width, config: {image_mode: mode}});
@@ -289,7 +425,7 @@ async () => {
     const e = fixture({language: 'en'}).card;
     check('Englisch, wenn Home Assistant nicht deutsch ist', /Restart|Reboot/i.test(text(q(e, '.foot'))));
     const empty = fixture({states: {}}).card;
-    check('Ohne jede Entität: Aufbau ohne Fehler', qa(empty, '.tile').length >= 4);
+    check('Ohne jede Entität: Hinweis statt leerer Felder', qa(empty, '.panel:not(.hero), .tile, .act').length === 0 && /Einstellungen der Karte/.test(text(q(empty, '.hint'))));
   }
   await frames();
   check('Keine Fehlermeldungen des Browsers, auch kein „ResizeObserver loop" (' + window.__errors.slice(0, 2).join(' | ') + ')', window.__errors.length === 0);

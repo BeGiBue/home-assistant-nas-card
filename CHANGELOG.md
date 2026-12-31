@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.2.0 - 2027-01-01
+
+- New: select your Synology NAS in the card settings and the card finds all volumes and drives itself, however many there are. Single volumes and drives can be hidden. / Neu: Wähle in den Einstellungen dein Synology-NAS aus, dann findet die Karte alle Volumes und Laufwerke selbst, egal wie viele es sind. Einzelne lassen sich ausblenden.
+- New: up to 4 volumes and 8 drives can be assigned manually, for example for other NAS systems. / Neu: Bis zu 4 Volumes und 8 Laufwerke lassen sich von Hand zuordnen, zum Beispiel bei anderen NAS-Systemen.
+- New: "Reboot" and "Shut down" can each be hidden. / Neu: „Neustart“ und „Herunterfahren“ lassen sich einzeln ausblenden.
+- New: French, Italian, Portuguese, Spanish and Ukrainian. / Neu: Französisch, Italienisch, Portugiesisch, Spanisch und Ukrainisch.
+- Changed: fields without an entity no longer appear. Previously a cleared field fell back to the default entity. / Geändert: Felder ohne Entität erscheinen nicht mehr. Vorher kam bei einem geleerten Feld die Vorgabe zurück.
+- Fixed: a security problem, high CPU or memory usage and an available update now also color the icon, and the first three the value. / Behoben: Ein Sicherheitsproblem, hohe CPU- oder Speicherauslastung und ein verfügbares Update färben jetzt auch das Symbol, die ersten drei auch den Wert.
+- Fixed: an unreachable NAS no longer shows a green update status, and states such as "unhealthy" or "degrade" count as errors. / Behoben: Bei einem nicht erreichbaren NAS bleibt der Update-Status nicht mehr grün. Zustände wie „unhealthy“ oder „degrade“ gelten als Fehler.
+- Fixed: a quick double tap no longer confirms a reboot or shutdown. / Behoben: Ein schneller Doppeltipp bestätigt Neustart oder Herunterfahren nicht mehr.
+- Fixed: a long drive status no longer sticks out of its box. / Behoben: Ein langer Laufwerkszustand ragt nicht mehr aus seiner Box.
+
+Existing cards keep working. To use the automatic search, select your NAS once in the settings. / Bestehende Karten laufen weiter. Für die automatische Suche wählst du einmal dein NAS in den Einstellungen aus.
+
 ## 2.1.3 - 2026-11-20
 
 - Maintenance: test and build tools updated, no functional changes. / Wartung: Test- und Build-Werkzeuge aktualisiert, keine Änderungen an der Funktion.
