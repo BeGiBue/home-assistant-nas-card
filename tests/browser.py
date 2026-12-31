@@ -324,7 +324,7 @@ async () => {
     grow.card.hass = {...grow.card._hass, ...gr, states: gs};
     check('Neue Laufwerke erscheinen ohne Neuladen, 10 bis 12 am Ende', titles(grow.card, '.drive h3') === Array.from({length: 12}, (_, i) => `Drive ${i + 1}`).join());
     const stub = customElements.get('nas-card').getStubConfig;
-    check('Neue Karte wählt das NAS vor, sonst nichts', JSON.stringify(stub(nas)) === '{"device_id":"nas"}' && JSON.stringify(stub({entities: {}})) === '{}' && JSON.stringify(stub()) === '{}');
+    check('Neue Karte wählt das NAS vor und füllt Listen und Regler im Editor', stub(nas).device_id === 'nas' && [stub(nas), stub({entities: {}}), stub()].every((c) => c.image_mode === 'background' && c.layout === 'auto' && c.scale === 1) && !('device_id' in stub()));
     states['sensor.keller_drive_3_status'].state = 'sys_partition_failed';
     states['binary_sensor.keller_drive_3_sectors'].state = 'unavailable_because';
     for (const width of [300, 330, 350, 375, 420, 460, 500, 580, 640, 800, 1100]) {

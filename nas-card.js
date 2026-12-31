@@ -522,7 +522,9 @@ class NasCard extends HTMLElement{
   // Neue Karte: das erste gefundene Synology-NAS vorauswählen
   static getStubConfig(hass){
     const e=Object.values(hass?.entities||{}).find(e=>e.platform==="synology_dsm"&&e.translation_key==="cpu_total_load"&&e.device_id);
-    return e?{device_id:e.device_id}:{};
+    // Auswahllisten und Regler im Editor zeigen nur gespeicherte Werte an
+    const shown={image_mode:DEF.image_mode,layout:DEF.layout,scale:DEF.scale};
+    return e?{device_id:e.device_id,...shown}:shown;
   }
   static getConfigForm(){
     // "default" zeigt den Vorgabewert an, solange nichts gespeichert ist (sonst stünden Schalter auf Aus)
