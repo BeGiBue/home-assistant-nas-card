@@ -51,6 +51,7 @@ const NAS_I18N={
     "lifetime": "Lifetime",
     "sectors": "Sectors",
     "security": "Security",
+    "version": "Version",
     "download": "Download",
     "upload": "Upload",
     "used_small": "used",
@@ -116,6 +117,7 @@ const NAS_I18N={
     "lifetime": "Lebensdauer",
     "sectors": "Sektoren",
     "security": "Sicherheit",
+    "version": "Version",
     "download": "Download",
     "upload": "Upload",
     "used_small": "belegt",
@@ -181,6 +183,7 @@ const NAS_I18N={
     "lifetime": "Vida útil",
     "sectors": "Sectores",
     "security": "Seguridad",
+    "version": "Versión",
     "download": "Descarga",
     "upload": "Subida",
     "used_small": "utilizado",
@@ -246,6 +249,7 @@ const NAS_I18N={
     "lifetime": "Durée de vie",
     "sectors": "Secteurs",
     "security": "Sécurité",
+    "version": "Version",
     "download": "Réception",
     "upload": "Envoi",
     "used_small": "utilisé",
@@ -285,7 +289,7 @@ const NAS_I18N={
     "l_volume_percent": "Volume utilizzato (%)",
     "l_volume_used": "Spazio utilizzato",
     "l_status": "Stato",
-    "l_lifetime": "Sotto la durata residua minima",
+    "l_lifetime": "Sotto la vita utile residua minima",
     "l_sectors": "Limite di settori danneggiati superato",
     "l_update": "Entità di aggiornamento",
     "l_reboot": "Riavvia",
@@ -308,9 +312,10 @@ const NAS_I18N={
     "h_hidden_devices": "Vale solo se sopra è selezionato un NAS.",
     "h_image_url": "Vuoto = immagine predefinita DS720+ integrata.",
     "temperature": "Temperatura",
-    "lifetime": "Durata",
+    "lifetime": "Vita utile",
     "sectors": "Settori",
     "security": "Sicurezza",
+    "version": "Versione",
     "download": "Download",
     "upload": "Upload",
     "used_small": "utilizzato",
@@ -335,7 +340,7 @@ const NAS_I18N={
     "l_subtitle": "Subtítulo",
     "l_show_image": "Mostrar imagem do dispositivo",
     "l_image_mode": "Apresentação da imagem",
-    "l_layout": "Disposição",
+    "l_layout": "Layout",
     "l_image_url": "Imagem própria do dispositivo (URL, opcional)",
     "l_scale": "Tamanho (quiosque: 1,2 – 1,5)",
     "l_show_reboot": "Mostrar «Reiniciar»",
@@ -376,6 +381,7 @@ const NAS_I18N={
     "lifetime": "Vida útil",
     "sectors": "Setores",
     "security": "Segurança",
+    "version": "Versão",
     "download": "Receção",
     "upload": "Envio",
     "used_small": "utilizado",
@@ -441,6 +447,7 @@ const NAS_I18N={
     "lifetime": "Ресурс",
     "sectors": "Сектори",
     "security": "Безпека",
+    "version": "Версія",
     "download": "Отримання",
     "upload": "Надсилання",
     "used_small": "зайнято",
@@ -518,14 +525,15 @@ class NasCard extends HTMLElement{
     return e?{device_id:e.device_id}:{};
   }
   static getConfigForm(){
-    const T=NAST(),e=n=>({name:n,selector:{entity:{}}}),t=n=>({name:n,selector:{text:{}}}),b=n=>({name:n,selector:{boolean:{}}}),x=(name,title,schema)=>({type:"expandable",name,title,flatten:true,schema});
+    // "default" zeigt den Vorgabewert an, solange nichts gespeichert ist (sonst stünden Schalter auf Aus)
+    const T=NAST(),e=n=>({name:n,selector:{entity:{}}}),t=n=>({name:n,default:DEF[n],selector:{text:{}}}),b=n=>({name:n,default:DEF[n],selector:{boolean:{}}}),x=(name,title,schema)=>({type:"expandable",name,title,flatten:true,schema});
     const syno={filter:{integration:"synology_dsm"}},group=(prefix,keys)=>[t(prefix+"title"),...keys.map(k=>e(`${prefix}${k}_entity`))];
     // Beschriftung aus dem Schlüssel: "drive3_status_entity" -> l_status, "volume_percent_entity" -> l_volume_percent
     const label=n=>T["l_"+n.replace(/_entity$/,"").replace(/^drive\d_/,"").replace(/^volume\d?_(title|status)$/,"$1").replace(/^volume\d_/,"volume_").replace(/^update_title$/,"title")];
     return{schema:[
       {name:"device_id",selector:{device:syno}},
       {name:"hidden_devices",selector:{device:{...syno,multiple:true}}},
-      x("general",T.s_general,[t("title"),t("subtitle"),b("show_image"),{name:"image_mode",selector:{select:{mode:"dropdown",options:[{value:"background",label:T.o_background},{value:"inline",label:T.o_inline}]}}},{name:"layout",selector:{select:{mode:"dropdown",options:[{value:"auto",label:T.o_auto},{value:"wide",label:T.o_wide},{value:"compact",label:T.o_compact}]}}},t("image_url"),{name:"scale",selector:{number:{min:.8,max:1.8,step:.05,mode:"slider"}}}]),
+      x("general",T.s_general,[t("title"),t("subtitle"),b("show_image"),{name:"image_mode",default:DEF.image_mode,selector:{select:{mode:"dropdown",options:[{value:"background",label:T.o_background},{value:"inline",label:T.o_inline}]}}},{name:"layout",default:DEF.layout,selector:{select:{mode:"dropdown",options:[{value:"auto",label:T.o_auto},{value:"wide",label:T.o_wide},{value:"compact",label:T.o_compact}]}}},t("image_url"),{name:"scale",default:DEF.scale,selector:{number:{min:.8,max:1.8,step:.05,mode:"slider"}}}]),
       x("actions",T.s_actions,[b("show_reboot"),b("show_shutdown"),b("confirm_actions")]),
       x("manual",T.s_manual,[
         x("system",T.s_system,["temperature","cpu","memory","security","last_start","reboot","shutdown"].map(k=>e(k+"_entity"))),
@@ -608,8 +616,8 @@ class NasCard extends HTMLElement{
       const hidden=[].concat(c.hidden_devices||[]);
       // "NAS (Drive 1)" -> "Drive 1"; ein vom Benutzer vergebener Name gilt unverändert
       const name=d=>d.name_by_user||String(d.name||"").replace(/^[^(]*\((.*)\)$/,"$1");
-      const parts=Object.keys(of).filter(id=>id!==nas.id&&!hidden.includes(id)).map(id=>({title:name(devices[id]),list:of[id]}))
-        .sort((a,b)=>a.title.localeCompare(b.title,undefined,{numeric:true}));
+      const parts=Object.keys(of).filter(id=>id!==nas.id&&!hidden.includes(id)).map(id=>({title:name(devices[id]),order:String(devices[id].name),list:of[id]}))
+        .sort((a,b)=>a.order.localeCompare(b.order,undefined,{numeric:true}));
       const having=k=>parts.filter(p=>p.list.some(e=>e.translation_key===k));
       this._syno={entities,devices,nas,main:nas&&of[nas.id]||[],volumes:having("volume_status"),drives:having("disk_status")};
     }
@@ -750,7 +758,7 @@ class NasCard extends HTMLElement{
     const own=String(c.image_url||"").trim();
     const img=(own&&!this._badImg.has(own)&&own)||EMBEDDED_IMAGE_URL;
     const{installed_version:iv,latest_version:lv}=this._s(v.update_entity)?.attributes||{};
-    const ver=iv?(lv&&lv!==iv?`${iv} → ${lv}`:`Version ${iv}`):"";
+    const ver=iv?(lv&&lv!==iv?`${iv} → ${lv}`:`${T.version} ${iv}`):"";
     const tiles=[
       this._tile("mdi:thermometer",v.temperature_entity,T.temperature,"primary"),
       this._tile("mdi:cpu-64-bit",v.cpu_entity,"CPU",this._lvl(this._n(v.cpu_entity),75,90),true),
@@ -881,7 +889,7 @@ class NasCard extends HTMLElement{
 
     .foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em}
     .info,.act{min-width:0;min-height:3.6em;display:flex;align-items:center;gap:.7em;padding:.55em .8em;background:var(--fill);border:1px solid var(--line);border-radius:1em}
-    .info{grid-column:1/-1}
+    .info{grid-column:1/-1}.info .at small{white-space:normal}
     .at{display:flex;flex-direction:column;gap:.15em;min-width:0}.at b{font-size:1em;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}.at small{color:var(--mut);font-size:.82em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .act.danger .chip,.act.arm .chip{--t:var(--err)}
     .act.arm{background:color-mix(in srgb,var(--err) 18%,transparent);border-color:var(--err)}

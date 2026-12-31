@@ -292,7 +292,7 @@ async () => {
     const renamed = synology();
     renamed.devices.d1.name_by_user = 'SSD (oben)';
     const {states: rs, ...rr} = renamed;
-    check('Eigener Gerätename gilt', titles(fixture({config: {device_id: 'nas'}, states: rs, registry: rr}).card, '.drive h3').includes('SSD (oben)'));
+    check('Eigener Gerätename gilt, der Platz bleibt', titles(fixture({config: {device_id: 'nas'}, states: rs, registry: rr}).card, '.drive h3') === 'SSD (oben),Drive 2,Drive 3,Drive 4');
     check('Gelöschtes NAS: Hinweis statt Fehler', !!q(make({device_id: 'weg'}).card, '.hint'));
     const stub = customElements.get('nas-card').getStubConfig;
     check('Neue Karte wählt das NAS vor, sonst nichts', JSON.stringify(stub(nas)) === '{"device_id":"nas"}' && JSON.stringify(stub({entities: {}})) === '{}' && JSON.stringify(stub()) === '{}');
@@ -350,6 +350,8 @@ async () => {
     const form = customElements.get('nas-card').getConfigForm(), fields = [];
     const walk = (list) => list.forEach((f) => { if (f.schema) { if (!f.title) fields.push('Titel ' + f.name); walk(f.schema); } else fields.push(f.name); if (!f.schema && !form.computeLabel(f)) fields.push('ohne Beschriftung ' + f.name); });
     walk(form.schema);
+    const flat = (list) => list.flatMap((f) => (f.schema ? flat(f.schema) : [f]));
+    check('Editor: Schalter zeigen ohne gespeicherten Wert ihre Vorgabe', flat(form.schema).filter((f) => f.selector.boolean).length === 4 && flat(form.schema).filter((f) => f.selector.boolean).every((f) => f.default === true));
     const defaults = Object.keys(document.createElement('nas-card')._config);
     check('Editor: jedes Feld beschriftet, keins doppelt, alle Vorgaben enthalten', !fields.some((n) => /^(ohne|Titel)/.test(n)) && new Set(fields).size === fields.length && defaults.every((k) => fields.includes(k)));
     for (const language of Object.keys(I)) for (const width of [300, 350, 600]) {

@@ -6,7 +6,7 @@
 - New: up to 4 volumes and 8 drives can be assigned manually, for example for other NAS systems. / Neu: Bis zu 4 Volumes und 8 Laufwerke lassen sich von Hand zuordnen, zum Beispiel bei anderen NAS-Systemen.
 - New: "Reboot" and "Shut down" can each be hidden. / Neu: „Neustart“ und „Herunterfahren“ lassen sich einzeln ausblenden.
 - New: French, Italian, Portuguese, Spanish and Ukrainian. / Neu: Französisch, Italienisch, Portugiesisch, Spanisch und Ukrainisch.
-- Changed: fields without an entity no longer appear. Previously a cleared field fell back to the default entity. / Geändert: Felder ohne Entität erscheinen nicht mehr. Vorher kam bei einem geleerten Feld die Vorgabe zurück.
+- Changed: values without an entity no longer appear as empty fields. If the default entity (`sensor.diskstation_…`) exists, the card still uses it. / Geändert: Werte ohne Entität erscheinen nicht mehr als leere Felder. Gibt es die voreingestellte Entität (`sensor.diskstation_…`), nutzt die Karte sie weiterhin.
 - Fixed: a security problem, high CPU or memory usage and an available update now also color the icon, and the first three the value. / Behoben: Ein Sicherheitsproblem, hohe CPU- oder Speicherauslastung und ein verfügbares Update färben jetzt auch das Symbol, die ersten drei auch den Wert.
 - Fixed: an unreachable NAS no longer shows a green update status, and states such as "unhealthy" or "degrade" count as errors. / Behoben: Bei einem nicht erreichbaren NAS bleibt der Update-Status nicht mehr grün. Zustände wie „unhealthy“ oder „degrade“ gelten als Fehler.
 - Fixed: a quick double tap no longer confirms a reboot or shutdown. / Behoben: Ein schneller Doppeltipp bestätigt Neustart oder Herunterfahren nicht mehr.
