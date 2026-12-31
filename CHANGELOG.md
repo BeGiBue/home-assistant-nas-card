@@ -2,8 +2,7 @@
 
 ## 2.2.0 - 2027-01-01
 
-- New: select your Synology NAS in the card settings and the card finds all volumes and drives itself, however many there are. Single volumes and drives can be hidden. / Neu: Wähle in den Einstellungen dein Synology-NAS aus, dann findet die Karte alle Volumes und Laufwerke selbst, egal wie viele es sind. Einzelne lassen sich ausblenden.
-- New: up to 4 volumes and 8 drives can be assigned manually, for example for other NAS systems. / Neu: Bis zu 4 Volumes und 8 Laufwerke lassen sich von Hand zuordnen, zum Beispiel bei anderen NAS-Systemen.
+- New: up to 4 volumes and 8 drives instead of one volume and two drives. / Neu: Bis zu 4 Volumes und 8 Laufwerke statt einem Volume und zwei Laufwerken.
 - New: "Reboot" and "Shut down" can each be hidden. / Neu: „Neustart“ und „Herunterfahren“ lassen sich einzeln ausblenden.
 - New: French, Italian, Portuguese, Spanish and Ukrainian. / Neu: Französisch, Italienisch, Portugiesisch, Spanisch und Ukrainisch.
 - Changed: values without an entity no longer appear as empty fields. If the default entity (`sensor.diskstation_…`) exists, the card still uses it. / Geändert: Werte ohne Entität erscheinen nicht mehr als leere Felder. Gibt es die voreingestellte Entität (`sensor.diskstation_…`), nutzt die Karte sie weiterhin.
@@ -12,7 +11,7 @@
 - Fixed: a quick double tap no longer confirms a reboot or shutdown. / Behoben: Ein schneller Doppeltipp bestätigt Neustart oder Herunterfahren nicht mehr.
 - Fixed: a long drive status no longer sticks out of its box. / Behoben: Ein langer Laufwerkszustand ragt nicht mehr aus seiner Box.
 
-Existing cards keep working. To use the automatic search, select your NAS once in the settings. / Bestehende Karten laufen weiter. Für die automatische Suche wählst du einmal dein NAS in den Einstellungen aus.
+Existing cards keep working without changes. / Bestehende Karten laufen ohne Änderung weiter.
 
 ## 2.1.3 - 2026-11-20
 

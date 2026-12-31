@@ -8,7 +8,7 @@
 
 ## English
 
-Home Assistant card for NAS systems. With the Synology DSM integration you select your NAS, and the card finds all volumes and drives itself. You can assign the entities of other NAS systems manually.
+Home Assistant card for NAS systems. It shows up to 4 volumes and 8 drives. You select the entities in the visual editor, for example those of the Synology DSM integration.
 
 <img src="https://raw.githubusercontent.com/BeGiBue/home-assistant-nas-card/main/screenshots/nas-card-normal-350-light.png" width="350" alt="NAS Card in normal operation, 350 px wide, light theme">
 
@@ -31,10 +31,9 @@ The card follows the language of Home Assistant: English, French, German, Italia
 
 ### Settings
 
-- **NAS:** Select your Synology NAS. Volumes and drives you do not want to see go into "Hide volumes and drives". If you rename a drive in Home Assistant, the card uses the new name.
-- **Other NAS systems:** Leave the NAS field empty and use "Assign entities manually", for up to 4 volumes and 8 drives. Fields without an entity do not appear.
+- **Volumes and drives:** Each has its own section with title and entities. Whatever has no entity does not appear in the card.
 - **Reboot and shut down:** You can hide each button. This only affects the card: anyone who may use the entities can still reach them elsewhere in Home Assistant.
-- **Last boot:** The Synology DSM integration creates this sensor disabled. It appears in the card once you enable it.
+- **Last boot:** The Synology DSM integration creates this sensor disabled. Enable it before you select it in the card.
 
 Independent community project. Synology and Home Assistant are not affiliated with it and have neither endorsed nor published it. Synology and DiskStation are trademarks of their respective owners. License: [AGPL-3.0-only](https://github.com/BeGiBue/home-assistant-nas-card/blob/main/LICENSE).
 
@@ -42,7 +41,7 @@ Independent community project. Synology and Home Assistant are not affiliated wi
 
 [English](https://github.com/BeGiBue/home-assistant-nas-card#english) | **Deutsch**
 
-Home-Assistant-Karte für NAS-Systeme. Mit der Integration Synology DSM wählst du nur dein NAS aus, Volumes und Laufwerke findet die Karte selbst. Bei anderen NAS-Systemen ordnest du die Entitäten von Hand zu.
+Home-Assistant-Karte für NAS-Systeme. Sie zeigt bis zu 4 Volumes und 8 Laufwerke. Die Entitäten wählst du im grafischen Editor aus, zum Beispiel die der Integration Synology DSM.
 
 <img src="https://raw.githubusercontent.com/BeGiBue/home-assistant-nas-card/main/screenshots/nas-card-normal-350-light.png" width="350" alt="NAS Card im Normalbetrieb, 350 px breit, helles Theme">
 
@@ -65,9 +64,8 @@ Die Karte folgt der Sprache von Home Assistant: Deutsch, Englisch, Französisch,
 
 ### Einstellungen
 
-- **NAS:** Wähle dein Synology-NAS aus. Volumes und Laufwerke, die du nicht sehen willst, trägst du unter „Volumes und Laufwerke ausblenden“ ein. Benennst du ein Laufwerk in Home Assistant um, übernimmt die Karte den Namen.
-- **Andere NAS-Systeme:** Lass das Feld NAS leer und nutze „Entitäten von Hand zuordnen“, für bis zu 4 Volumes und 8 Laufwerke. Felder ohne Entität erscheinen nicht.
+- **Volumes und Laufwerke:** Jedes hat einen eigenen Abschnitt mit Titel und Entitäten. Was keine Entität hat, erscheint nicht in der Karte.
 - **Neustart und Herunterfahren:** Beide Schaltflächen lassen sich einzeln ausblenden. Das wirkt nur in der Karte: Wer die Entitäten bedienen darf, erreicht sie in Home Assistant weiterhin an anderer Stelle.
-- **Letzter Start:** Die Integration Synology DSM legt diesen Sensor deaktiviert an. Er erscheint in der Karte, sobald du ihn aktivierst.
+- **Letzter Start:** Die Integration Synology DSM legt diesen Sensor deaktiviert an. Aktiviere ihn, bevor du ihn in der Karte auswählst.
 
 Unabhängiges Community-Projekt ohne Verbindung zu Synology oder Home Assistant. Beide haben es weder unterstützt noch herausgegeben. Synology und DiskStation sind Marken ihrer jeweiligen Rechteinhaber. Lizenz: [AGPL-3.0-only](https://github.com/BeGiBue/home-assistant-nas-card/blob/main/LICENSE).

@@ -49,46 +49,25 @@ window.baseStates = () => {
   for (const id in s) s[id].entity_id = id;
   return s;
 };
-// Nachbildung der Integration "Synology DSM": ein NAS mit Volumes und Laufwerken als Untergeräten, Namen wie in Home Assistant
-window.synology = ({volumes = 2, drives = 4} = {}) => {
-  const states = {}, entities = {}, devices = {nas: {id: 'nas', name: 'keller', name_by_user: null, model: 'DS918+', via_device_id: null}};
-  const add = (device_id, entity_id, translation_key, state, unit, extra) => {
-    entities[entity_id] = {entity_id, device_id, platform: 'synology_dsm', ...(translation_key ? {translation_key} : {})};
-    states[entity_id] = {...st(state, unit, extra), entity_id};
-  };
-  add('nas', 'sensor.keller_temperature', '', 41, '°C', {device_class: 'temperature'});
-  add('nas', 'sensor.keller_cpu', 'cpu_total_load', 12, '%');
-  add('nas', 'sensor.keller_cpu_user', 'cpu_user_load', 7, '%');
-  add('nas', 'sensor.keller_mem', 'memory_real_usage', 41, '%');
-  add('nas', 'binary_sensor.keller_security', 'status', 'off');
-  add('nas', 'sensor.keller_down', 'network_down', 12.4, 'kB/s');
-  add('nas', 'sensor.keller_up', 'network_up', 3.1, 'kB/s');
-  add('nas', 'update.keller_dsm', 'update', 'off', '', {installed_version: '7.3.1', latest_version: '7.3.1'});
-  add('nas', 'update.keller_package', 'package_update', 'on');
-  add('nas', 'button.keller_reboot', '', 'unknown', '', {device_class: 'restart'});
-  add('nas', 'button.keller_shutdown', 'shutdown', 'unknown');
-  for (let i = drives; i >= 1; i--) {
-    const d = 'd' + i, n = 'keller_drive_' + i;
-    devices[d] = {id: d, name: `keller (Drive ${i})`, name_by_user: null, via_device_id: 'nas'};
-    add(d, `sensor.${n}_status`, 'disk_status', 'normal');
-    add(d, `sensor.${n}_temperature`, '', 30 + i, '°C', {device_class: 'temperature'});
-    add(d, `binary_sensor.${n}_life`, 'disk_below_remain_life_thr', 'off');
-    add(d, `binary_sensor.${n}_sectors`, 'disk_exceed_bad_sector_thr', 'off');
+// Großes NAS: Einstellungen und Zustände für beliebig viele Volumes und Laufwerke
+window.bigNas = ({volumes = 2, drives = 4} = {}) => {
+  const states = window.baseStates(), config = {title: 'DS918+'};
+  const add = (key, id, state, unit) => { config[key] = id; states[id] = {...st(state, unit), entity_id: id}; };
+  for (let i = 1; i <= volumes; i++) {
+    const k = i === 1 ? 'volume_' : `volume${i}_`;
+    config[k + 'title'] = 'Volume ' + i;
+    add(k + 'percent_entity', `sensor.v${i}_percent`, 20 * i, '%');
+    add(k + 'used_entity', `sensor.v${i}_used`, i, 'TB');
+    add(k + 'status_entity', `sensor.v${i}_status`, 'normal');
   }
-  for (let i = volumes; i >= 1; i--) {
-    const d = 'v' + i, n = 'keller_volume_' + i;
-    devices[d] = {id: d, name: `keller (Volume ${i})`, name_by_user: null, via_device_id: 'nas'};
-    add(d, `sensor.${n}_status`, 'volume_status', 'normal');
-    add(d, `sensor.${n}_percent`, 'volume_percentage_used', 20 * i, '%');
-    add(d, `sensor.${n}_used`, 'volume_size_used', i, 'TB');
-    add(d, `sensor.${n}_temp`, 'volume_disk_temp_avg', 33, '°C', {device_class: 'temperature'});
+  for (let i = 1; i <= drives; i++) {
+    config[`drive${i}_title`] = 'Drive ' + i;
+    add(`drive${i}_temperature_entity`, `sensor.d${i}_temperature`, 30 + i, '°C');
+    add(`drive${i}_lifetime_entity`, `binary_sensor.d${i}_life`, 'off');
+    add(`drive${i}_sectors_entity`, `binary_sensor.d${i}_sectors`, 'off');
+    add(`drive${i}_status_entity`, `sensor.d${i}_status`, 'normal');
   }
-  devices.usb = {id: 'usb', name: 'keller (USB Disk 1)', via_device_id: 'nas'};
-  add('usb', 'sensor.keller_usb_status', 'device_status', 'normal');
-  devices.other = {id: 'other', name: 'Fremd', via_device_id: 'nas'};
-  entities['sensor.fremd'] = {entity_id: 'sensor.fremd', device_id: 'other', platform: 'mqtt', translation_key: 'disk_status'};
-  states['sensor.fremd'] = {...st('normal'), entity_id: 'sensor.fremd'};
-  return {states, entities, devices};
+  return {states, config};
 };
 window.fixture = ({width = 350, config = {}, language = 'de', states = window.baseStates(), fail = false, registry = {}} = {}) => {
   const w = document.getElementById('w');
@@ -270,70 +249,28 @@ async () => {
     check('Bild neben dem Titel', !!q(b, '.art img') && !q(b, '.bgimg'));
   }
 
-  // ---- NAS auswählen: Volumes und Laufwerke werden gefunden ----
+  // ---- Mehrere Volumes und Laufwerke ----
   {
-    const {synology} = window, nas = synology(), {states, ...registry} = nas;
-    const make = (config, extra = {}) => fixture({config: {device_id: 'nas', ...config}, states, registry, ...extra});
-    const titles = (c, sel) => qa(c, sel).map(text).join();
-    const {card, calls} = make({});
-    check('Alle Volumes und Laufwerke in Reihenfolge, ohne USB und fremde Geräte', titles(card, '.volume h2') === 'Volume 1,Volume 2' && titles(card, '.drive h3') === 'Drive 1,Drive 2,Drive 3,Drive 4');
-    check('Modell als Titel, richtige Werte je Volume und Laufwerk', text(q(card, 'h1')) === 'DS918+' && qa(card, '.donut b').map(text).join() === '20%,40%' && qa(card, '.drive .drow:first-child b').map(text).join() === '31 °C,32 °C,33 °C,34 °C');
-    check('Systemwerte zugeordnet', ['sensor.keller_temperature', 'sensor.keller_cpu', 'sensor.keller_mem', 'binary_sensor.keller_security', 'sensor.keller_down', 'sensor.keller_up', 'update.keller_dsm'].every((id) => more(card, id)));
-    check('Ohne Entität „Letzter Start" kein leeres Feld', !q(card, '.info') && qa(card, '.act').length === 2);
-    act(card, 'button.keller_reboot').click();
-    await turn(650);
-    act(card, 'button.keller_reboot').click();
-    check('Neustart trifft das ausgewählte NAS', calls.length === 1 && calls[0][2].entity_id === 'button.keller_reboot');
-    const h = make({hidden_devices: ['v2', 'd3', 'd4']}).card;
-    check('Volumes und Laufwerke lassen sich ausblenden', titles(h, '.volume h2') === 'Volume 1' && titles(h, '.drive h3') === 'Drive 1,Drive 2');
-    check('Ausgewähltes Laufwerk führt zum NAS', titles(make({device_id: 'd2'}).card, '.drive h3') === 'Drive 1,Drive 2,Drive 3,Drive 4');
-    const old = make({...document.createElement('nas-card')._config, device_id: 'nas', title: 'Mein NAS', cpu_entity: 'sensor.keller_cpu_user'}).card;
-    check('Alte Karte mit gespeicherten Vorgaben: NAS wird genutzt, eigene Angaben bleiben', titles(old, '.drive h3').startsWith('Drive 1,Drive 2,Drive 3') && text(q(old, 'h1')) === 'Mein NAS' && more(old, 'sensor.keller_cpu_user') && more(old, 'sensor.keller_mem'));
-    const renamed = synology();
-    renamed.devices.d1.name_by_user = 'SSD (oben)';
-    const {states: rs, ...rr} = renamed;
-    check('Eigener Gerätename gilt, der Platz bleibt', titles(fixture({config: {device_id: 'nas'}, states: rs, registry: rr}).card, '.drive h3') === 'SSD (oben),Drive 2,Drive 3,Drive 4');
-    check('Gelöschtes NAS: Hinweis statt Fehler', !!q(make({device_id: 'weg'}).card, '.hint'));
-    // Zuordnung je Feld: Beschriftung und Entität gehören zusammen
-    const label = (id, root = card) => text(more(root, id)?.querySelector('.lbl, span:not(.chip)'));
-    check('Jeder Wert steht unter seiner Beschriftung', label('sensor.keller_down') === 'Download' && label('sensor.keller_up') === 'Upload' && label('binary_sensor.keller_drive_1_life') === 'Lebensdauer' && label('binary_sensor.keller_drive_1_sectors') === 'Sektoren');
-    const up = synology();
-    up.entities['sensor.keller_uptime'] = {entity_id: 'sensor.keller_uptime', device_id: 'nas', platform: 'synology_dsm'};
-    up.states['sensor.keller_uptime'] = {...st('x', '', {device_class: 'uptime'}), entity_id: 'sensor.keller_uptime'};
-    const {states: us, ...ur} = up;
-    check('„Letzter Start" wird gefunden', q(fixture({config: {device_id: 'nas'}, states: us, registry: ur}).card, '.info')?.dataset.more === 'sensor.keller_uptime');
-    const via = synology();
-    via.devices.nas.via_device_id = 'router';
-    via.devices.router = {id: 'router', name: 'Router', via_device_id: null};
-    via.entities['sensor.router'] = {entity_id: 'sensor.router', device_id: 'router', platform: 'fritz'};
-    const {states: vs, ...vr} = via;
-    const viaCard = (device_id) => fixture({config: {device_id}, states: vs, registry: vr}).card;
-    check('NAS hängt an einem Router: Karte zeigt trotzdem das NAS', qa(viaCard('nas'), '.drive').length === 4 && qa(viaCard('d1'), '.drive').length === 4);
-    const saved = fixture({config: {...document.createElement('nas-card')._config, device_id: 'nas'}, states: {...baseStates(), ...states}, registry}).card;
-    check('Gespeicherte Vorgaben anderer Entitäten verdrängen das gewählte NAS nicht', !!more(saved, 'sensor.keller_cpu') && !!act(saved, 'button.keller_shutdown') && !qa(saved, '[data-more], [data-press]').some((e) => /diskstation/.test(e.dataset.more || e.dataset.press)));
-    const gone = make({cpu_entity: 'sensor.gibt_es_nicht'}).card;
-    check('Eigene, nicht mehr vorhandene Entität verdrängt die gefundene nicht', !!more(gone, 'sensor.keller_cpu'));
-    const two = synology();
-    two.devices.nas2 = {id: 'nas2', name: 'dach', model: 'DS220+', via_device_id: null};
-    two.entities['button.dach_shutdown'] = {entity_id: 'button.dach_shutdown', device_id: 'nas2', platform: 'synology_dsm', translation_key: 'shutdown'};
-    two.states['button.dach_shutdown'] = {...st('unknown'), entity_id: 'button.dach_shutdown'};
-    const {states: ts, ...tr} = two;
-    const other = fixture({config: {device_id: 'nas', shutdown_entity: 'button.dach_shutdown'}, states: ts, registry: tr}).card;
-    check('Zwei NAS: Herunterfahren trifft nie das andere', !!act(other, 'button.keller_shutdown') && !act(other, 'button.dach_shutdown'));
-    const grow = make({}), more6 = synology({drives: 12}), {states: gs, ...gr} = more6;
-    grow.card.hass = {...grow.card._hass, ...gr, states: gs};
-    check('Neue Laufwerke erscheinen ohne Neuladen, 10 bis 12 am Ende', titles(grow.card, '.drive h3') === Array.from({length: 12}, (_, i) => `Drive ${i + 1}`).join());
-    const stub = customElements.get('nas-card').getStubConfig;
-    check('Neue Karte wählt das NAS vor und füllt Listen und Regler im Editor', stub(nas).device_id === 'nas' && [stub(nas), stub({entities: {}}), stub()].every((c) => c.image_mode === 'background' && c.layout === 'auto' && c.scale === 1) && !('device_id' in stub()));
-    states['sensor.keller_drive_3_status'].state = 'sys_partition_failed';
-    states['binary_sensor.keller_drive_3_sectors'].state = 'unavailable_because';
+    const {states, config} = window.bigNas({volumes: 4, drives: 8}), {card} = fixture({states, config});
+    const seq = (label, n) => Array.from({length: n}, (_, i) => `${label} ${i + 1}`).join();
+    check('4 Volumes und 8 Laufwerke in Reihenfolge', qa(card, '.volume h2').map(text).join() === seq('Volume', 4) && qa(card, '.drive h3').map(text).join() === seq('Drive', 8));
+    check('Jeder Wert steht bei seinem Volume und Laufwerk', qa(card, '.donut b').map(text).join() === '20%,40%,60%,80%' && qa(card, '.drive .drow:first-child b').map(text).join() === Array.from({length: 8}, (_, i) => `${31 + i} °C`).join());
+    const label = (id) => text(more(card, id)?.querySelector('.lbl, span:not(.chip)'));
+    check('Jeder Wert steht unter seiner Beschriftung', label(card._config.inbound_entity) === 'Download' && label(card._config.outbound_entity) === 'Upload' && label('binary_sensor.d3_life') === 'Lebensdauer' && label('binary_sensor.d3_sectors') === 'Sektoren');
+    const b = window.bigNas();
+    b.states['sensor.d3_status'].state = 'sys_partition_failed';
+    b.states['binary_sensor.d3_sectors'].state = 'unavailable_because';
     for (const width of [300, 330, 350, 375, 420, 460, 500, 580, 640, 800, 1100]) {
-      const c = make({}, {width}).card;
+      const c = fixture({...b, width}).card;
       await frames();
       const r = q(c, 'ha-card').getBoundingClientRect(), box = (el) => el.getBoundingClientRect();
       check(`${width} px: auch ein langer Zustand bleibt in der Laufwerksbox`, qa(c, '.drive').every((d) => [...d.querySelectorAll('.pill, .drow')].every((el) => box(el).right <= box(d).right + .5)));
-      check(`${width} px, vier Laufwerke, zwei Volumes: nichts ragt aus der Card`, qa(c, '.tile, .panel, .act, .pill, h3, dd').every((el) => { const b = el.getBoundingClientRect(); return b.left >= r.left - .5 && b.right <= r.right + .5; }));
+      check(`${width} px, vier Laufwerke, zwei Volumes: nichts ragt aus der Card`, qa(c, '.tile, .panel, .act, .pill, h3, dd').every((el) => box(el).left >= r.left - .5 && box(el).right <= r.right + .5));
     }
+    const stub = (states) => customElements.get('nas-card').getStubConfig(states && {states}), entities = (c) => Object.keys(c).filter((k) => k.endsWith('_entity')).length;
+    check('Neue Karte: Vorgaben ohne fehlende Entitäten', entities(stub()) === 0 && entities(stub({})) === 0 && stub().show_shutdown === true && stub().layout === 'auto' && entities(stub(baseStates())) === entities(document.createElement('nas-card')._config));
+    const old = fixture({config: {...document.createElement('nas-card')._config}}).card;
+    check('Bestehende Karte mit allen gespeicherten Vorgaben: vollständig wie bisher', qa(old, '.tile').length === 6 && qa(old, '.volume').length === 1 && qa(old, '.drive').length === 2 && qa(old, '.act').length === 2 && !!q(old, '.info') && !!q(old, '.update'));
   }
 
   // ---- Von Hand zuordnen und ausblenden ----

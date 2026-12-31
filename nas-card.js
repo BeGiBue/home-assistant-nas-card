@@ -4,8 +4,6 @@ const EMBEDDED_IMAGE_URL="data:image/webp;base64,UklGRmAyAABXRUJQVlA4WAoAAAAQAAA
 // Languages: the base language counts ("pt-BR" uses "pt"); English for all others.
 const NAS_I18N={
   "en": {
-    "l_device_id": "NAS (Synology DSM integration)",
-    "l_hidden_devices": "Hide volumes and drives",
     "l_title": "Title",
     "l_subtitle": "Subtitle",
     "l_show_image": "Show device image",
@@ -38,14 +36,11 @@ const NAS_I18N={
     "o_compact": "Always compact",
     "s_general": "General",
     "s_actions": "Actions",
-    "s_manual": "Assign entities manually (other NAS)",
     "s_system": "System",
     "s_network": "Network",
     "s_volume": "Volume",
     "s_drive": "Drive",
     "s_update": "Update",
-    "h_device_id": "The card finds all volumes and drives of this NAS.",
-    "h_hidden_devices": "Only applies when a NAS is selected above.",
     "h_image_url": "Empty = built-in DS720+ default image.",
     "temperature": "Temperature",
     "lifetime": "Lifetime",
@@ -66,12 +61,10 @@ const NAS_I18N={
     "tap_again": "Tap again",
     "to_confirm": "to confirm",
     "sent": "Sent",
-    "no_nas": "No NAS data yet. Select your NAS in the card settings or assign the entities manually.",
+    "no_nas": "No data yet. Select the entities of your NAS in the card settings.",
     "description": "NAS card with a glass look, optimized for iPhone, iPad and portrait kiosk."
   },
   "de": {
-    "l_device_id": "NAS (Integration Synology DSM)",
-    "l_hidden_devices": "Volumes und Laufwerke ausblenden",
     "l_title": "Titel",
     "l_subtitle": "Untertitel",
     "l_show_image": "Gerätebild anzeigen",
@@ -104,14 +97,11 @@ const NAS_I18N={
     "o_compact": "Immer kompakt",
     "s_general": "Allgemein",
     "s_actions": "Aktionen",
-    "s_manual": "Entitäten von Hand zuordnen (andere NAS)",
     "s_system": "System",
     "s_network": "Netzwerk",
     "s_volume": "Volume",
     "s_drive": "Laufwerk",
     "s_update": "Update",
-    "h_device_id": "Die Karte findet alle Volumes und Laufwerke dieses NAS.",
-    "h_hidden_devices": "Wirkt nur, wenn oben ein NAS ausgewählt ist.",
     "h_image_url": "Leer = eingebettetes DS720+-Standardbild.",
     "temperature": "Temperatur",
     "lifetime": "Lebensdauer",
@@ -132,12 +122,10 @@ const NAS_I18N={
     "tap_again": "Nochmal tippen",
     "to_confirm": "zum Bestätigen",
     "sent": "Gesendet",
-    "no_nas": "Noch keine NAS-Daten. Wähle in den Einstellungen der Karte dein NAS aus oder ordne die Entitäten von Hand zu.",
+    "no_nas": "Noch keine Daten. Wähle in den Einstellungen der Karte die Entitäten deines NAS aus.",
     "description": "NAS-Card im Glas-Look, optimiert für iPhone, iPad und Hochformat-Kiosk."
   },
   "es": {
-    "l_device_id": "NAS (integración Synology DSM)",
-    "l_hidden_devices": "Ocultar volúmenes y unidades",
     "l_title": "Título",
     "l_subtitle": "Subtítulo",
     "l_show_image": "Mostrar imagen del dispositivo",
@@ -170,14 +158,11 @@ const NAS_I18N={
     "o_compact": "Siempre compacto",
     "s_general": "General",
     "s_actions": "Acciones",
-    "s_manual": "Asignar entidades manualmente (otros NAS)",
     "s_system": "Sistema",
     "s_network": "Red",
     "s_volume": "Volumen",
     "s_drive": "Unidad",
     "s_update": "Actualización",
-    "h_device_id": "La tarjeta encuentra todos los volúmenes y unidades de este NAS.",
-    "h_hidden_devices": "Solo se aplica si arriba hay un NAS seleccionado.",
     "h_image_url": "Vacío = imagen estándar DS720+ integrada.",
     "temperature": "Temperatura",
     "lifetime": "Vida útil",
@@ -198,12 +183,10 @@ const NAS_I18N={
     "tap_again": "Toca otra vez",
     "to_confirm": "para confirmar",
     "sent": "Enviado",
-    "no_nas": "Aún no hay datos del NAS. Selecciona tu NAS en los ajustes de la tarjeta o asigna las entidades manualmente.",
+    "no_nas": "Aún no hay datos. Selecciona las entidades de tu NAS en los ajustes de la tarjeta.",
     "description": "Tarjeta NAS con aspecto de cristal, optimizada para iPhone, iPad y quiosco vertical."
   },
   "fr": {
-    "l_device_id": "NAS (intégration Synology DSM)",
-    "l_hidden_devices": "Masquer des volumes et des disques",
     "l_title": "Titre",
     "l_subtitle": "Sous-titre",
     "l_show_image": "Afficher l’image de l’appareil",
@@ -236,14 +219,11 @@ const NAS_I18N={
     "o_compact": "Toujours compacte",
     "s_general": "Général",
     "s_actions": "Actions",
-    "s_manual": "Attribuer les entités manuellement (autres NAS)",
     "s_system": "Système",
     "s_network": "Réseau",
     "s_volume": "Volume",
     "s_drive": "Disque",
     "s_update": "Mise à jour",
-    "h_device_id": "La carte trouve tous les volumes et disques de ce NAS.",
-    "h_hidden_devices": "Ne s’applique que si un NAS est sélectionné ci-dessus.",
     "h_image_url": "Vide = image DS720+ intégrée par défaut.",
     "temperature": "Température",
     "lifetime": "Durée de vie",
@@ -264,12 +244,10 @@ const NAS_I18N={
     "tap_again": "Touchez encore",
     "to_confirm": "pour confirmer",
     "sent": "Envoyé",
-    "no_nas": "Pas encore de données du NAS. Sélectionnez votre NAS dans les paramètres de la carte ou attribuez les entités manuellement.",
+    "no_nas": "Pas encore de données. Sélectionnez les entités de votre NAS dans les paramètres de la carte.",
     "description": "Carte NAS à l’aspect verre, optimisée pour iPhone, iPad et kiosque en mode portrait."
   },
   "it": {
-    "l_device_id": "NAS (integrazione Synology DSM)",
-    "l_hidden_devices": "Nascondi volumi e unità",
     "l_title": "Titolo",
     "l_subtitle": "Sottotitolo",
     "l_show_image": "Mostra immagine del dispositivo",
@@ -302,14 +280,11 @@ const NAS_I18N={
     "o_compact": "Sempre compatto",
     "s_general": "Generale",
     "s_actions": "Azioni",
-    "s_manual": "Assegna le entità manualmente (altri NAS)",
     "s_system": "Sistema",
     "s_network": "Rete",
     "s_volume": "Volume",
     "s_drive": "Unità",
     "s_update": "Aggiornamento",
-    "h_device_id": "La scheda trova tutti i volumi e le unità di questo NAS.",
-    "h_hidden_devices": "Vale solo se sopra è selezionato un NAS.",
     "h_image_url": "Vuoto = immagine predefinita DS720+ integrata.",
     "temperature": "Temperatura",
     "lifetime": "Vita utile",
@@ -330,12 +305,10 @@ const NAS_I18N={
     "tap_again": "Tocca di nuovo",
     "to_confirm": "per confermare",
     "sent": "Inviato",
-    "no_nas": "Ancora nessun dato del NAS. Seleziona il tuo NAS nelle impostazioni della scheda o assegna le entità manualmente.",
+    "no_nas": "Ancora nessun dato. Seleziona le entità del tuo NAS nelle impostazioni della scheda.",
     "description": "Scheda NAS con effetto vetro, ottimizzata per iPhone, iPad e chiosco verticale."
   },
   "pt": {
-    "l_device_id": "NAS (integração Synology DSM)",
-    "l_hidden_devices": "Ocultar volumes e discos",
     "l_title": "Título",
     "l_subtitle": "Subtítulo",
     "l_show_image": "Mostrar imagem do dispositivo",
@@ -368,14 +341,11 @@ const NAS_I18N={
     "o_compact": "Sempre compacto",
     "s_general": "Geral",
     "s_actions": "Ações",
-    "s_manual": "Atribuir entidades manualmente (outros NAS)",
     "s_system": "Sistema",
     "s_network": "Rede",
     "s_volume": "Volume",
     "s_drive": "Disco",
     "s_update": "Atualização",
-    "h_device_id": "O cartão encontra todos os volumes e discos deste NAS.",
-    "h_hidden_devices": "Só se aplica se houver um NAS selecionado acima.",
     "h_image_url": "Vazio = imagem predefinida DS720+ integrada.",
     "temperature": "Temperatura",
     "lifetime": "Vida útil",
@@ -396,12 +366,10 @@ const NAS_I18N={
     "tap_again": "Toque novamente",
     "to_confirm": "para confirmar",
     "sent": "Enviado",
-    "no_nas": "Ainda sem dados do NAS. Selecione o seu NAS nas definições do cartão ou atribua as entidades manualmente.",
+    "no_nas": "Ainda sem dados. Selecione as entidades do seu NAS nas definições do cartão.",
     "description": "Cartão NAS com aspeto de vidro, otimizado para iPhone, iPad e quiosque na vertical."
   },
   "uk": {
-    "l_device_id": "NAS (інтеграція Synology DSM)",
-    "l_hidden_devices": "Приховати томи та диски",
     "l_title": "Заголовок",
     "l_subtitle": "Підзаголовок",
     "l_show_image": "Показувати зображення пристрою",
@@ -434,14 +402,11 @@ const NAS_I18N={
     "o_compact": "Завжди компактний",
     "s_general": "Загальне",
     "s_actions": "Дії",
-    "s_manual": "Призначити сутності вручну (інші NAS)",
     "s_system": "Система",
     "s_network": "Мережа",
     "s_volume": "Том",
     "s_drive": "Диск",
     "s_update": "Оновлення",
-    "h_device_id": "Картка знаходить усі томи та диски цього NAS.",
-    "h_hidden_devices": "Діє, лише якщо вище вибрано NAS.",
     "h_image_url": "Порожньо = вбудоване стандартне зображення DS720+.",
     "temperature": "Температура",
     "lifetime": "Ресурс",
@@ -462,30 +427,24 @@ const NAS_I18N={
     "tap_again": "Торкніться ще раз",
     "to_confirm": "для підтвердження",
     "sent": "Надіслано",
-    "no_nas": "Даних NAS ще немає. Виберіть свій NAS у налаштуваннях картки або призначте сутності вручну.",
+    "no_nas": "Даних ще немає. Виберіть сутності свого NAS у налаштуваннях картки.",
     "description": "Картка NAS у скляному стилі, оптимізована для iPhone, iPad і вертикального кіоску."
   }
 };
 const NASLang=(hass)=>{const l=String(hass?.locale?.language||hass?.language||globalThis.document?.querySelector?.("home-assistant")?.hass?.locale?.language||globalThis.document?.documentElement?.lang||globalThis.navigator?.language||"en").toLowerCase().split(/[-_]/)[0];return Object.hasOwn(NAS_I18N,l)?l:"en";};
 const NAST=(hass)=>NAS_I18N[NASLang(hass)];
-const DEF={device_id:"",hidden_devices:[],title:"DS720+",subtitle:"Synology NAS",show_image:true,image_mode:"background",layout:"auto",image_url:"",scale:1,confirm_actions:true,show_reboot:true,show_shutdown:true,
+const DEF={title:"DS720+",subtitle:"Synology NAS",show_image:true,image_mode:"background",layout:"auto",image_url:"",scale:1,confirm_actions:true,show_reboot:true,show_shutdown:true,
 temperature_entity:"sensor.diskstation_temperatur",cpu_entity:"sensor.diskstation_cpu_auslastung_gesamt",memory_entity:"sensor.diskstation_speichernutzung_real",security_entity:"binary_sensor.diskstation_sicherheitsstatus",
 inbound_entity:"sensor.diskstation_download_durchsatz",outbound_entity:"sensor.diskstation_upload_durchsatz",
 volume_title:"Volume 1",volume_percent_entity:"sensor.diskstation_volume_1_verwendetes_volumen",volume_used_entity:"sensor.diskstation_volume_1_belegter_speicherplatz",volume_status_entity:"sensor.diskstation_volume_1_status",
 drive1_title:"Drive 1",drive1_temperature_entity:"sensor.diskstation_drive_1_temperatur",drive1_lifetime_entity:"binary_sensor.diskstation_drive_1_unterhalb_der_mindestrestlebensdauer",drive1_sectors_entity:"binary_sensor.diskstation_drive_1_max_fehlerhafte_sektoren_uberschritten",drive1_status_entity:"sensor.diskstation_drive_1_status",
 drive2_title:"Drive 2",drive2_temperature_entity:"sensor.diskstation_drive_2_temperatur",drive2_lifetime_entity:"binary_sensor.diskstation_drive_2_unterhalb_der_mindestrestlebensdauer",drive2_sectors_entity:"binary_sensor.diskstation_drive_2_max_fehlerhafte_sektoren_uberschritten",drive2_status_entity:"sensor.diskstation_drive_2_status",
 update_title:"DSM Update",update_entity:"update.diskstation_dsm_update",reboot_entity:"button.diskstation_reboot",last_start_entity:"sensor.diskstation_letzter_start",shutdown_entity:"button.diskstation_shutdown"};
-// Von Hand zugeordnete Volumes und Laufwerke: Volume 1 heißt aus Kompatibilitätsgründen nur "volume_"
+// Volumes und Laufwerke: Volume 1 heißt aus Kompatibilitätsgründen nur "volume_"
 const MAX_VOLUMES=4,MAX_DRIVES=8,VOLUME=n=>n===1?"volume_":`volume${n}_`,DRIVE=n=>`drive${n}_`;
 const VOLUME_KEYS=["percent","used","status"],DRIVE_KEYS=["temperature","lifetime","sectors","status"];
 const range=n=>Array.from({length:n},(_,i)=>i+1);
-// Woran die Entitäten der Integration "Synology DSM" erkannt werden: Bereich, Übersetzungsschlüssel oder (ohne Schlüssel) Geräteklasse
-const SYNO={
-  main:{temperature_entity:["sensor","",["temperature"]],cpu_entity:["sensor","cpu_total_load"],memory_entity:["sensor","memory_real_usage"],security_entity:["binary_sensor","status"],
-    inbound_entity:["sensor","network_down"],outbound_entity:["sensor","network_up"],update_entity:["update","update"],reboot_entity:["button","",["restart"]],
-    last_start_entity:["sensor","",["uptime","timestamp"]],shutdown_entity:["button","shutdown"]},
-  volume:{percent:["sensor","volume_percentage_used"],used:["sensor","volume_size_used"],status:["sensor","volume_status"]},
-  drive:{temperature:["sensor","",["temperature"]],lifetime:["binary_sensor","disk_below_remain_life_thr"],sectors:["binary_sensor","disk_exceed_bad_sector_thr"],status:["sensor","disk_status"]}};
+const MAIN_KEYS=Object.keys(DEF).filter(k=>k.endsWith("_entity")&&!/^(volume|drive)/.test(k));
 
 // Gleicht den Inhalt eines Elements an neues Markup an, statt ihn neu aufzubauen: Elemente an derselben Stelle mit
 // demselben Tag (und derselben Kennung) bleiben bestehen, nur geänderte Attribute und Texte werden gesetzt. So bleiben
@@ -519,30 +478,22 @@ function nasMorph(el,html){
 
 class NasCard extends HTMLElement{
   constructor(){super();this.attachShadow({mode:"open"}).innerHTML=`<style>${NasCard.css}</style>`;this._raw={};this._config={...DEF};this._sig="";this._acts=new Map();this._badImg=new Set();}
-  // Neue Karte: das erste gefundene Synology-NAS vorauswählen
-  static getStubConfig(hass){
-    const e=Object.values(hass?.entities||{}).find(e=>e.platform==="synology_dsm"&&e.translation_key==="cpu_total_load"&&e.device_id);
-    // Auswahllisten und Regler im Editor zeigen nur gespeicherte Werte an
-    const shown={image_mode:DEF.image_mode,layout:DEF.layout,scale:DEF.scale};
-    return e?{device_id:e.device_id,...shown}:shown;
-  }
+  // Neue Karte: Vorgaben wie bisher, aber nur Entitäten, die es gibt (sonst stünden überall Striche)
+  static getStubConfig(hass){return Object.fromEntries(Object.entries(DEF).filter(([k,v])=>!k.endsWith("_entity")||hass?.states?.[v]));}
   static getConfigForm(){
     // "default" zeigt den Vorgabewert an, solange nichts gespeichert ist (sonst stünden Schalter auf Aus)
     const T=NAST(),e=n=>({name:n,selector:{entity:{}}}),t=n=>({name:n,default:DEF[n],selector:{text:{}}}),b=n=>({name:n,default:DEF[n],selector:{boolean:{}}}),x=(name,title,schema)=>({type:"expandable",name,title,flatten:true,schema});
-    const syno={filter:{integration:"synology_dsm"}},group=(prefix,keys)=>[t(prefix+"title"),...keys.map(k=>e(`${prefix}${k}_entity`))];
+    const group=(prefix,keys)=>[t(prefix+"title"),...keys.map(k=>e(`${prefix}${k}_entity`))];
     // Beschriftung aus dem Schlüssel: "drive3_status_entity" -> l_status, "volume_percent_entity" -> l_volume_percent
     const label=n=>T["l_"+n.replace(/_entity$/,"").replace(/^drive\d_/,"").replace(/^volume\d?_(title|status)$/,"$1").replace(/^volume\d_/,"volume_").replace(/^update_title$/,"title")];
     return{schema:[
-      {name:"device_id",selector:{device:syno}},
-      {name:"hidden_devices",selector:{device:{...syno,multiple:true}}},
       x("general",T.s_general,[t("title"),t("subtitle"),b("show_image"),{name:"image_mode",default:DEF.image_mode,selector:{select:{mode:"dropdown",options:[{value:"background",label:T.o_background},{value:"inline",label:T.o_inline}]}}},{name:"layout",default:DEF.layout,selector:{select:{mode:"dropdown",options:[{value:"auto",label:T.o_auto},{value:"wide",label:T.o_wide},{value:"compact",label:T.o_compact}]}}},t("image_url"),{name:"scale",default:DEF.scale,selector:{number:{min:.8,max:1.8,step:.05,mode:"slider"}}}]),
-      x("actions",T.s_actions,[b("show_reboot"),b("show_shutdown"),b("confirm_actions")]),
-      x("manual",T.s_manual,[
-        x("system",T.s_system,["temperature","cpu","memory","security","last_start","reboot","shutdown"].map(k=>e(k+"_entity"))),
-        x("network",T.s_network,[e("inbound_entity"),e("outbound_entity")]),
-        ...range(MAX_VOLUMES).map(n=>x("volume"+n,`${T.s_volume} ${n}`,group(VOLUME(n),VOLUME_KEYS))),
-        ...range(MAX_DRIVES).map(n=>x("drive"+n,`${T.s_drive} ${n}`,group(DRIVE(n),DRIVE_KEYS))),
-        x("update",T.s_update,[t("update_title"),e("update_entity")])])],
+      x("system",T.s_system,["temperature","cpu","memory","security"].map(k=>e(k+"_entity"))),
+      x("network",T.s_network,[e("inbound_entity"),e("outbound_entity")]),
+      ...range(MAX_VOLUMES).map(n=>x("volume"+n,`${T.s_volume} ${n}`,group(VOLUME(n),VOLUME_KEYS))),
+      ...range(MAX_DRIVES).map(n=>x("drive"+n,`${T.s_drive} ${n}`,group(DRIVE(n),DRIVE_KEYS))),
+      x("update",T.s_update,[t("update_title"),e("update_entity")]),
+      x("actions",T.s_actions,[e("last_start_entity"),e("reboot_entity"),b("show_reboot"),e("shutdown_entity"),b("show_shutdown"),b("confirm_actions")])],
       computeLabel:s=>label(s.name),computeHelper:s=>T["h_"+s.name]};
   }
   // Größenänderungen im nächsten Bild auswerten statt direkt im Callback: Schriftstufe und Layout ändern die Höhe der
@@ -581,7 +532,7 @@ class NasCard extends HTMLElement{
   }
   _layout(){const card=this.shadowRoot?.querySelector("ha-card");if(!card)return;const c=this._layoutClasses();for(const k in c)card.classList.toggle(k,c[k]);}
   setConfig(c){
-    this._raw=c;this._config={...DEF,...c};this._sig="";this._syno=null;
+    this._raw=c;this._config={...DEF,...c};this._sig="";
     // Ohne Bestätigung gibt es keine offene Nachfrage mehr
     if(this._config.confirm_actions===false)for(const[k,v]of[...this._acts])if(v.state==="arm"){clearTimeout(v.timer);this._acts.delete(k);}
     this._update();
@@ -606,47 +557,11 @@ class NasCard extends HTMLElement{
   // Entität aus der Konfiguration. Die Vorgabe gilt nur, wenn es sie gibt – sonst bliebe ein geleertes Feld für immer belegt
   _exists(id){return!!(id&&(this._hass?.states?.[id]||this._hass?.entities?.[id]));}
   _own(key){const v=this._raw[key];if(v!==undefined&&v!==null)return v;return this._exists(DEF[key])?DEF[key]:"";}
-  // Ausgewähltes NAS mit seinen Volumes und Laufwerken. Die Listen ändern sich selten: neu suchen nur bei geänderten Registern
-  _devices(){
-    const{entities,devices}=this._hass||{},c=this._config;
-    if(!c.device_id)return null;
-    if(this._syno?.entities!==entities||this._syno?.devices!==devices){
-      const all=Object.values(entities||{}).filter(e=>e.platform==="synology_dsm");
-      let nas=devices?.[c.device_id];
-      // Gewähltes Laufwerk oder Volume: das NAS darüber. Das NAS selbst kann an einem fremden Gerät hängen (z. B. FRITZ!Box)
-      if(all.some(e=>e.device_id===nas?.via_device_id))nas=devices[nas.via_device_id]||nas;
-      const of={};
-      if(nas)for(const e of all)if(e.device_id===nas.id||devices[e.device_id]?.via_device_id===nas.id)(of[e.device_id]||=[]).push(e);
-      const hidden=[].concat(c.hidden_devices||[]);
-      // "NAS (Drive 1)" -> "Drive 1"; ein vom Benutzer vergebener Name gilt unverändert
-      const name=d=>d.name_by_user||String(d.name||"").replace(/^[^(]*\((.*)\)$/,"$1");
-      const parts=Object.keys(of).filter(id=>id!==nas.id&&!hidden.includes(id)).map(id=>({title:name(devices[id]),order:String(devices[id].name),list:of[id]}))
-        .sort((a,b)=>a.order.localeCompare(b.order,undefined,{numeric:true}));
-      const having=k=>parts.filter(p=>p.list.some(e=>e.translation_key===k));
-      this._syno={entities,devices,nas,ids:new Set(Object.values(of).flat().map(e=>e.entity_id)),main:nas&&of[nas.id]||[],volumes:having("volume_status"),drives:having("disk_status")};
-    }
-    return this._syno;
-  }
-  _find(list,[domain,key,classes]){
-    return list.find(e=>e.entity_id.startsWith(domain+".")&&(key?e.translation_key===key:!e.translation_key&&classes.includes(this._s(e.entity_id)?.attributes?.device_class)))?.entity_id||"";
-  }
-  // Was die Karte zeigt: Titel, Entitäten, Volumes und Laufwerke. Was nicht zugeordnet ist, fehlt und wird nicht gezeichnet
+  // Was die Karte zeigt. Was nicht zugeordnet ist, fehlt und wird nicht gezeichnet
   _view(){
-    const c=this._config,syno=this._devices(),auto=syno?.nas,v={title:c.title,volumes:[],drives:[]};
-    for(const k in SYNO.main){
-      // Mit ausgewähltem NAS zählt eine eigene Zuordnung nur, wenn sie von der Vorgabe abweicht, existiert und nicht zu
-      // einem anderen Synology-NAS gehört (sonst träfe "Herunterfahren" nach dem Kopieren einer Karte das falsche Gerät)
-      const own=this._own(k),foreign=auto&&this._hass.entities?.[own]?.platform==="synology_dsm"&&!syno.ids.has(own);
-      v[k]=!auto?own:own!==DEF[k]&&this._exists(own)&&!foreign?own:this._find(syno.main,SYNO.main[k]);
-    }
-    if(auto){
-      if(c.title===DEF.title)v.title=auto.model||c.title;
-      const pick=(parts,map)=>parts.map(p=>({title:p.title,...Object.fromEntries(Object.entries(map).map(([k,m])=>[k,this._find(p.list,m)]))}));
-      v.volumes=pick(syno.volumes,SYNO.volume);v.drives=pick(syno.drives,SYNO.drive);
-    }else{
-      const pick=(max,prefix,keys,label)=>range(max).map(n=>({title:c[prefix(n)+"title"]||`${label} ${n}`,...Object.fromEntries(keys.map(k=>[k,this._own(`${prefix(n)}${k}_entity`)]))})).filter(p=>keys.some(k=>p[k]));
-      v.volumes=pick(MAX_VOLUMES,VOLUME,VOLUME_KEYS,"Volume");v.drives=pick(MAX_DRIVES,DRIVE,DRIVE_KEYS,"Drive");
-    }
+    const c=this._config,v=Object.fromEntries(MAIN_KEYS.map(k=>[k,this._own(k)]));
+    const pick=(max,prefix,keys,label)=>range(max).map(n=>({title:c[prefix(n)+"title"]||`${label} ${n}`,...Object.fromEntries(keys.map(k=>[k,this._own(`${prefix(n)}${k}_entity`)]))})).filter(p=>keys.some(k=>p[k]));
+    v.volumes=pick(MAX_VOLUMES,VOLUME,VOLUME_KEYS,"Volume");v.drives=pick(MAX_DRIVES,DRIVE,DRIVE_KEYS,"Drive");
     if(c.show_reboot===false)v.reboot_entity="";
     if(c.show_shutdown===false)v.shutdown_entity="";
     return v;
@@ -683,7 +598,7 @@ class NasCard extends HTMLElement{
 
   _update(){
     if(!this._hass)return;
-    const v=this._view(),ids=[...Object.keys(SYNO.main).map(k=>v[k]),...[...v.volumes,...v.drives].flatMap(p=>Object.values(p))];
+    const v=this._view(),ids=[...MAIN_KEYS.map(k=>v[k]),...[...v.volumes,...v.drives].flatMap(p=>Object.values(p))];
     const sig=JSON.stringify([this._config,v])+ids.map(id=>{const s=this._s(id);return s?`${s.state}|${s.attributes?.unit_of_measurement||""}|${s.attributes?.installed_version||""}|${s.attributes?.latest_version||""}`:"-";}).join("§")+NASLang(this._hass);
     if(sig===this._sig)return;
     this._sig=sig;this._render();
@@ -777,7 +692,7 @@ class NasCard extends HTMLElement{
     const content=`${bgm&&c.show_image?`<img class="bgimg nas" alt="" src="${this._e(img)}">`:""}<main>
       <section class="panel hero">
         <div class="top">
-          <div class="title"><span class="chip big"><ha-icon icon="mdi:nas"></ha-icon></span><div><h1>${this._e(v.title)}</h1><p>${this._e(c.subtitle)}</p></div></div>
+          <div class="title"><span class="chip big"><ha-icon icon="mdi:nas"></ha-icon></span><div><h1>${this._e(c.title)}</h1><p>${this._e(c.subtitle)}</p></div></div>
           ${c.show_image&&!bgm?`<div class="art"><img class="nas" src="${this._e(img)}" alt="NAS"></div>`:""}
         </div>
         ${tiles.length?`<div class="tiles" style="--n:${tiles.length}">${tiles.join("")}</div>`:""}
