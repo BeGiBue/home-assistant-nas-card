@@ -269,11 +269,12 @@ async () => {
     }
     for (const width of [300, 350, 390, 460, 500, 640]) {
       const s = baseStates(), id = card._config.update_entity;
-      s[id] = {...st('on', '', {installed_version: 'DSM 7.2.2-72806 Update 3', latest_version: 'DSM 7.3.2-86009'}), entity_id: id};
+      s[id] = {...st('Aggiornamento disponibile', '', {installed_version: 'DSM 7.2.2-72806 Update 3', latest_version: 'DSM 7.3.2-86009'}), entity_id: id};
       const c = fixture({states: s, width}).card;
       await frames();
       const m = q(c, 'main'), limit = m.getBoundingClientRect().right - parseFloat(getComputedStyle(m).paddingRight);
       check(`${width} px, DSM-Update mit langer Version: vollständig und innerhalb der Card`, [...m.children].every((el) => el.getBoundingClientRect().right <= limit + .5) && text(q(c, '.ut small')) === '7.2.2-72806 Update 3 → 7.3.2-86009' && q(c, '.ut small').scrollWidth <= q(c, '.ut small').clientWidth + 1);
+      check(`${width} px, DSM-Update mit langem Zustand: Zeile bleibt niedrig (${q(c, '.update').offsetHeight} px)`, q(c, '.update').offsetHeight <= 120);
     }
     const stub = (states) => customElements.get('nas-card').getStubConfig(states && {states}), entities = (c) => Object.keys(c).filter((k) => k.endsWith('_entity')).length;
     check('Neue Karte: Vorgaben ohne fehlende Entitäten', entities(stub()) === 0 && entities(stub({})) === 0 && stub().show_shutdown === true && stub().layout === 'auto' && entities(stub(baseStates())) === entities(document.createElement('nas-card')._config));

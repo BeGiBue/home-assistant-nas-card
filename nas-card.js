@@ -805,8 +805,9 @@ class NasCard extends HTMLElement{
     .drow.tone-warning b,.drow.tone-error b{color:var(--t)}
     .drow b em{font-style:normal;font-weight:400;color:var(--mut)}
 
-    .update{width:100%;min-height:3.8em;padding:.6em .9em;display:flex;align-items:center;gap:.8em}
-    .ut{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15em}.ut b{font-size:1.05em}.ut small{color:var(--mut);font-size:.85em;overflow-wrap:anywhere}
+    .update{width:100%;min-height:3.8em;padding:.6em .9em;display:flex;flex-wrap:wrap;align-items:center;gap:.4em .8em}
+    /* wird es eng, rutscht der Zustand unter die Version */
+    .ut{flex:1 1 7em;min-width:0;display:flex;flex-direction:column;gap:.15em}.ut b{font-size:1.05em}.ut small{color:var(--mut);font-size:.85em;overflow-wrap:anywhere}
 
     .foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em}
     .info,.act{min-width:0;min-height:3.6em;display:flex;align-items:center;gap:.7em;padding:.55em .8em;background:var(--fill);border:1px solid var(--line);border-radius:1em}
