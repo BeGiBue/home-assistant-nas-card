@@ -609,17 +609,19 @@ class NasCard extends HTMLElement{
     const{entities,devices}=this._hass||{},c=this._config;
     if(!c.device_id)return null;
     if(this._syno?.entities!==entities||this._syno?.devices!==devices){
+      const all=Object.values(entities||{}).filter(e=>e.platform==="synology_dsm");
       let nas=devices?.[c.device_id];
-      if(nas?.via_device_id&&devices[nas.via_device_id])nas=devices[nas.via_device_id];
+      // Gewähltes Laufwerk oder Volume: das NAS darüber. Das NAS selbst kann an einem fremden Gerät hängen (z. B. FRITZ!Box)
+      if(all.some(e=>e.device_id===nas?.via_device_id))nas=devices[nas.via_device_id]||nas;
       const of={};
-      if(nas)for(const e of Object.values(entities||{}))if(e.platform==="synology_dsm"&&(e.device_id===nas.id||devices[e.device_id]?.via_device_id===nas.id))(of[e.device_id]||=[]).push(e);
+      if(nas)for(const e of all)if(e.device_id===nas.id||devices[e.device_id]?.via_device_id===nas.id)(of[e.device_id]||=[]).push(e);
       const hidden=[].concat(c.hidden_devices||[]);
       // "NAS (Drive 1)" -> "Drive 1"; ein vom Benutzer vergebener Name gilt unverändert
       const name=d=>d.name_by_user||String(d.name||"").replace(/^[^(]*\((.*)\)$/,"$1");
       const parts=Object.keys(of).filter(id=>id!==nas.id&&!hidden.includes(id)).map(id=>({title:name(devices[id]),order:String(devices[id].name),list:of[id]}))
         .sort((a,b)=>a.order.localeCompare(b.order,undefined,{numeric:true}));
       const having=k=>parts.filter(p=>p.list.some(e=>e.translation_key===k));
-      this._syno={entities,devices,nas,main:nas&&of[nas.id]||[],volumes:having("volume_status"),drives:having("disk_status")};
+      this._syno={entities,devices,nas,ids:new Set(Object.values(of).flat().map(e=>e.entity_id)),main:nas&&of[nas.id]||[],volumes:having("volume_status"),drives:having("disk_status")};
     }
     return this._syno;
   }
@@ -630,9 +632,10 @@ class NasCard extends HTMLElement{
   _view(){
     const c=this._config,syno=this._devices(),auto=syno?.nas,v={title:c.title,volumes:[],drives:[]};
     for(const k in SYNO.main){
-      // Mit ausgewähltem NAS zählt eine eigene Zuordnung nur, wenn sie von der Vorgabe abweicht und existiert
-      const own=this._own(k);
-      v[k]=!auto?own:own!==DEF[k]&&this._exists(own)?own:this._find(syno.main,SYNO.main[k]);
+      // Mit ausgewähltem NAS zählt eine eigene Zuordnung nur, wenn sie von der Vorgabe abweicht, existiert und nicht zu
+      // einem anderen Synology-NAS gehört (sonst träfe "Herunterfahren" nach dem Kopieren einer Karte das falsche Gerät)
+      const own=this._own(k),foreign=auto&&this._hass.entities?.[own]?.platform==="synology_dsm"&&!syno.ids.has(own);
+      v[k]=!auto?own:own!==DEF[k]&&this._exists(own)&&!foreign?own:this._find(syno.main,SYNO.main[k]);
     }
     if(auto){
       if(c.title===DEF.title)v.title=auto.model||c.title;
@@ -651,7 +654,7 @@ class NasCard extends HTMLElement{
   _na(s){return!s||["unavailable","unknown",""].includes(s.state);}
   _e(v){return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");}
   _more(id){if(id)this.dispatchEvent(new CustomEvent("hass-more-info",{bubbles:true,composed:true,detail:{entityId:id}}));}
-  _n(id){const s=this._s(id),n=Number(String(s?.state??"").replace(",","."));return Number.isFinite(n)?n:NaN;}
+  _n(id){const s=this._s(id),n=this._na(s)?NaN:Number(String(s.state).replace(",","."));return Number.isFinite(n)?n:NaN;}
   _f(id){const s=this._s(id);if(this._na(s))return"—";try{if(this._hass?.formatEntityState)return this._hass.formatEntityState(s);}catch(_){}const u=s.attributes?.unit_of_measurement;return`${s.state}${u?` ${u}`:""}`;}
   // Zahl und Einheit getrennt
   _val(id){
