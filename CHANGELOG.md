@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.2.0 - 2026-12-31
+
+- New: up to 4 volumes and 8 drives instead of one volume and two drives. / Neu: Bis zu 4 Volumes und 8 Laufwerke statt einem Volume und zwei Laufwerken.
+- New: "Reboot" and "Shut down" can each be hidden. / Neu: „Neustart“ und „Herunterfahren“ lassen sich einzeln ausblenden.
+- New: French, Italian, Portuguese, Spanish and Ukrainian. / Neu: Französisch, Italienisch, Portugiesisch, Spanisch und Ukrainisch.
+- Changed: values without an entity no longer appear as empty fields. If the default entity (`sensor.diskstation_…`) exists, the card still uses it. / Geändert: Werte ohne Entität erscheinen nicht mehr als leere Felder. Gibt es die voreingestellte Entität (`sensor.diskstation_…`), nutzt die Karte sie weiterhin.
+- Fixed: a security problem, high CPU or memory usage and an available update now also color the icon, and the first three the value. / Behoben: Ein Sicherheitsproblem, hohe CPU- oder Speicherauslastung und ein verfügbares Update färben jetzt auch das Symbol, die ersten drei auch den Wert.
+- Fixed: an unreachable NAS no longer shows a green update status, and states such as "unhealthy" or "degrade" count as errors. / Behoben: Bei einem nicht erreichbaren NAS bleibt der Update-Status nicht mehr grün. Zustände wie „unhealthy“ oder „degrade“ gelten als Fehler.
+- Fixed: a quick double tap no longer confirms a reboot or shutdown. / Behoben: Ein schneller Doppeltipp bestätigt Neustart oder Herunterfahren nicht mehr.
+- Fixed: with a DSM update pending, the content no longer sticks out of the card on phones. / Behoben: Steht ein DSM-Update an, ragt der Inhalt auf dem Handy nicht mehr aus der Karte.
+- Fixed: a long drive status no longer sticks out of its box. / Behoben: Ein langer Laufwerkszustand ragt nicht mehr aus seiner Box.
+
+Existing cards keep working without changes. / Bestehende Karten laufen ohne Änderung weiter.
+
 ## 2.1.3 - 2026-11-20
 
 - Maintenance: test and build tools updated, no functional changes. / Wartung: Test- und Build-Werkzeuge aktualisiert, keine Änderungen an der Funktion.

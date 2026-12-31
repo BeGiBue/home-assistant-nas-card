@@ -7,7 +7,7 @@ const elements = new Map();
 const context = vm.createContext({
   HTMLElement: class {
     attachShadow() {
-      this.shadowRoot = { innerHTML: "", querySelector: () => null, querySelectorAll: () => [] };
+      return this.shadowRoot = { innerHTML: "", querySelector: () => null, querySelectorAll: () => [] };
     }
   },
   customElements: { get: (name) => elements.get(name), define: (name, cls) => elements.set(name, cls) },
